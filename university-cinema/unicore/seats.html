@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seat Availability</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <h1>University Cinema & Theater</h1>
+        <nav>
+            <a href="movies.html">Movies</a>
+            <a href="bookings.html">My Bookings</a>
+            <a href="index.html">Log out</a>
+        </nav>
+    </header>
+    <main class="seat-container">
+        <div class="seat-header">
+            <div>
+                <h2 id="selectedMovieTitle">Campus Drama Night</h2>
+                <p id="selectedMovieTime">December 5, 2026 | 18:00</p>
+            </div>
+
+            <div class="seat-count">
+                <strong>40 Seats</strong>
+                <span>37 Available</span>
+            </div>
+        </div>
+        <section class="seat-box">
+            <div class="screen">
+                STAGE / SCREEN
+            </div>
+            <div class="seats">
+
+                <div class="seat-row">
+                    <button class="seat available" data-seat="A1">A1</button>
+                    <button class="seat booked" data-seat="A2" disabled>A2</button>
+                    <button class="seat selected" data-seat="A3">A3</button>
+                    <button class="seat" data-seat="A4">A4</button>
+                    <button class="seat"data-seat="A5">A5</button>
+                    <button class="seat" data-seat="A6">A6</button>
+                    <button class="seat" data-seat="A7">A7</button>
+                    <button class="seat" data-seat="A8">A8</button>
+                    <button class="seat" data-seat="A9">A9</button>
+                    <button class="seat"data-seat="A10">A10</button>
+                </div>
+                <div class="seat-row">
+                    <button class="seat" data-seat="B1">B1</button>
+                    <button class="seat" data-seat="B2">B2</button>
+                    <button class="seat booked" data-seat="B3"disabled>B3</button>
+                    <button class="seat"data-seat="B4">B4</button>
+                    <button class="seat"data-seat="B5">B5</button>
+                    <button class="seat"data-seat="B6">B6</button>
+                    <button class="seat"data-seat="B7">B7</button>
+                    <button class="seat"data-seat="B8">B8</button>
+                    <button class="seat"data-seat="B9">B9</button>
+                    <button class="seat"data-seat="B10">B10</button>
+                </div>
+                <div class="seat-row">
+                    <button class="seat"data-seat="C1">C1</button>
+                    <button class="seat"data-seat="C2">C2</button>
+                    <button class="seat"data-seat="C3">C3</button>
+                    <button class="seat"data-seat="C4">C4</button>
+                    <button class="seat booked"data-seat="C5" disabled>C5</button>
+                    <button class="seat"data-seat="C6">C6</button>
+                    <button class="seat"data-seat="C7">C7</button>
+                    <button class="seat"data-seat="C8">C8</button>
+                    <button class="seat"data-seat="C9">C9</button>
+                    <button class="seat"data-seat="C10">C10</button>
+                </div>
+
+                <div class="seat-row">
+                    <button class="seat"data-seat="D1">D1</button>
+                    <button class="seat"data-seat="D2">D2</button>
+                    <button class="seat"data-seat="D3">D3</button>
+                    <button class="seat"data-seat="D4">D4</button>
+                    <button class="seat"data-seat="D5">D5</button>
+                    <button class="seat"data-seat="D6">D6</button>
+                    <button class="seat"data-seat="D7">D7</button>
+                    <button class="seat"data-seat="D8">D8</button>
+                    <button class="seat"data-seat="D9">D9</button>
+                    <button class="seat"data-seat="D10">D10</button>
+                </div>
+
+            </div>
+
+            <div class="seat-legend">
+                <span><i class="available-color"></i> Available</span>
+                <span><i class="selected-color"></i> Selected</span>
+                <span><i class="booked-color"></i> Booked</span>
+            </div>
+
+            <a href="booking.html" class="primary-btn" id="ContinueBooking">
+                Continue 
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        University Cinema or Theater Ticket Booking System
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
