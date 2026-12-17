@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Http\Request;
@@ -14,22 +13,6 @@ use App\Http\Controllers\AdminBookingController;
 Route::post('/auth/register', [AuthController::class, 'register']);
 Route::post('/auth/login', [AuthController::class, 'login']);
 
-// Public Movies API
-Route::get('/movies', [MovieController::class, 'index']);
-Route::get('/movies/{id}', [MovieController::class, 'show']);
-
-// Public Showtimes API
-Route::get('/movies/{movieId}/showtimes', [ShowtimeController::class, 'index']);
-Route::get('/showtimes/{showtimeId}/seats', [ShowtimeController::class, 'seats']);
-
-// Test Backend API
-Route::get('/test', function () {
-    return response()->json([
-        'success' => true,
-        'message' => 'University Cinema API is working!'
-    ]);
-});
-
 // Protected API (Requires Login)
 Route::middleware('auth:sanctum')->group(function () {
 
@@ -41,6 +24,14 @@ Route::middleware('auth:sanctum')->group(function () {
     // Logout
     Route::post('/auth/logout', [AuthController::class, 'logout']);
 
+    // Movies API
+    Route::get('/movies', [MovieController::class, 'index']);
+    Route::get('/movies/{id}', [MovieController::class, 'show']);
+
+    // Showtimes API
+    Route::get('/movies/{movieId}/showtimes', [ShowtimeController::class, 'index']);
+    Route::get('/showtimes/{showtimeId}/seats', [ShowtimeController::class, 'seats']);
+
     // Booking API
     Route::post('/bookings', [BookingController::class, 'store']);
     Route::get('/bookings/me', [BookingController::class, 'myBookings']);
@@ -48,4 +39,5 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Admin Bookings API
     Route::get('/admin/bookings', [AdminBookingController::class, 'index']);
+
 });

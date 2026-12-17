@@ -22,50 +22,59 @@ class ShowtimeController extends Controller
         ]);
     }
 
-    // Get available and booked seats
-    public function seats($showtimeId)
-    {
-        $showtime = Showtime::find($showtimeId);
+   
+// Get available and booked seats
+public function seats($showtimeId)
+{
+    $showtime = Showtime::find($showtimeId);
 
-        if (!$showtime) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Showtime not found'
-            ], 404);
-        }
-
-        // Get seats that have active bookings
-        $bookedSeats = DB::table('Bookings')
-            ->where('Showtime_ID', $showtimeId)
-            ->where('Booking_Status', 'Active')
-            ->pluck('Seat_Number')
-            ->toArray();
-
-        // Generate seat numbers (A1 to D10)
-        $seats = [];
-
-        for ($row = 0; $row < 4; $row++) {
-            for ($number = 1; $number <= 10; $number++) {
-
-                $seatNumber = chr(65 + $row) . $number;
-
-                $seats[] = [
-                    'seat_number' => $seatNumber,
-                    'status' => in_array($seatNumber, $bookedSeats)
-                        ? 'Booked'
-                        : 'Available'
-                ];
-            }
-        }
-
+    if (!$showtime) {
         return response()->json([
-            'success' => true,
-            'message' => 'Seats retrieved successfully',
-            'data' => [
-                'showtime_id' => $showtimeId,
-                'total_seats' => $showtime->Total_Seats,
-                'seats' => $seats
-            ]
-        ]);
+            'success' => false,
+            'message' => 'Showtime not found'
+        ], 404);
     }
+
+    // Get seats that have active bookings
+    $bookedSeats = DB::table('Bookings')
+        ->where('Showtime_ID', $showtimeId)
+        ->where('Booking_Status', 'Active')
+        ->pluck('Seat_Number')
+        ->toArray();
+
+    // Generate seats based on showtime capacity
+    $seats = [];
+    $totalSeats = (int) $showtime->Total_Seats;
+
+    for ($row = 0; $row < 4; $row++) {
+        for ($number = 1; $number <= 10; $number++) {
+
+            $seatIndex = ($row * 10) + $number;
+
+            if ($seatIndex > $totalSeats) {
+                break 2;
+            }
+
+            $seatNumber = chr(65 + $row) . $number;
+
+            $seats[] = [
+                'seat_number' => $seatNumber,
+                'status' => in_array($seatNumber, $bookedSeats)
+                    ? 'Booked'
+                    : 'Available'
+            ];
+        }
+    }
+
+    return response()->json([
+        'success' => true,
+        'message' => 'Seats retrieved successfully',
+        'data' => [
+            'showtime_id' => $showtimeId,
+            'total_seats' => $totalSeats,
+            'seats' => $seats
+        ]
+    ]);
+}
+
 }

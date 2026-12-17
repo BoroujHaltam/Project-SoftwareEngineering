@@ -14,7 +14,7 @@ class AuthController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:100',
-            'email' => 'required|email|max:150|unique:Users,Email',
+            'email' => 'required|email|max:150',
             'password' => 'required|string|min:8',
         ]);
 
@@ -24,6 +24,13 @@ class AuthController extends Controller
                 'errors' => $validator->errors()
             ], 422);
         }
+
+        if (User::where('Email', $request->email)->exists()) {
+    return response()->json([
+        'success' => false,
+        'message' => 'Email already exists'
+    ], 409);
+}
 
         $user = User::create([
             'Name' => $request->name,

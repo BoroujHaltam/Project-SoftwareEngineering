@@ -16,13 +16,21 @@ class BookingController extends Controller
     // Create a booking and generate a ticket
     public function store(Request $request)
     {
-        // 1. Validate request data
+        // Only students can book seats
+        if ($request->user()->Role !== 'Student') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Access denied. Students only.'
+            ], 403);
+        }
+
+        // Validate request data
         $validator = Validator::make($request->all(), [
             'showtime_id' => 'required|integer|min:1',
             'seat_number' => [
                 'required',
                 'string',
-                'regex:/^[A-D](10|[1-9])$/'
+                'regex:/^[A-D](?:[1-9]|10)$/'
             ],
         ]);
 
@@ -36,26 +44,36 @@ class BookingController extends Controller
         try {
             $booking = DB::transaction(function () use ($request) {
 
-                // 2. Find and lock the showtime
+                // Find and lock the showtime
                 $showtime = Showtime::where(
                     'Showtime_ID',
                     $request->showtime_id
                 )->lockForUpdate()->first();
 
                 if (!$showtime) {
-                    return null;
+                    return 'showtime_not_found';
                 }
 
-                // 3. Check if showtime has already started
+                // Check if showtime has started
                 $showtimeDateTime = Carbon::parse(
                     $showtime->Show_Date . ' ' . $showtime->Show_Time
                 );
 
-                if ($showtimeDateTime->isPast()) {
-                    return 'past_showtime';
+                if (now()->greaterThanOrEqualTo($showtimeDateTime)) {
+                    return 'showtime_started';
                 }
 
-                // 4. Check if seat is already booked
+                // Check if seat is within the showtime capacity
+                $row = ord($request->seat_number[0]) - 65;
+                $number = (int) substr($request->seat_number, 1);
+
+                $seatIndex = ($row * 10) + $number;
+
+                if ($seatIndex > $showtime->Total_Seats) {
+                    return 'invalid_seat';
+                }
+
+                // Check if the seat is already booked
                 $alreadyBooked = Booking::where(
                     'Showtime_ID',
                     $request->showtime_id
@@ -68,14 +86,14 @@ class BookingController extends Controller
                     return 'already_booked';
                 }
 
-                // 5. Generate a unique ticket reference
+                // Generate a unique ticket reference
                 do {
                     $referenceId = 'CIN-' . Str::upper(Str::random(12));
                 } while (
                     Booking::where('Reference_ID', $referenceId)->exists()
                 );
 
-                // 6. Create the booking
+                // Create the booking
                 return Booking::create([
                     'User_ID' => $request->user()->User_ID,
                     'Showtime_ID' => $showtime->Showtime_ID,
@@ -85,18 +103,25 @@ class BookingController extends Controller
                 ]);
             });
 
-            // 7. Handle booking results
-            if ($booking === null) {
+            // Handle booking results
+            if ($booking === 'showtime_not_found') {
                 return response()->json([
                     'success' => false,
                     'message' => 'Showtime not found'
                 ], 404);
             }
 
-            if ($booking === 'past_showtime') {
+            if ($booking === 'showtime_started') {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Cannot book a past showtime'
+                    'message' => 'Cannot book a showtime that has already started'
+                ], 400);
+            }
+
+            if ($booking === 'invalid_seat') {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid seat number for this showtime'
                 ], 400);
             }
 
@@ -121,8 +146,8 @@ class BookingController extends Controller
 
         } catch (QueryException $e) {
 
-            // Handle duplicate active seat constraint
-            if (in_array($e->errorInfo[1] ?? null, [1062])) {
+            // Handle duplicate database constraints
+            if (($e->errorInfo[1] ?? null) == 1062) {
                 return response()->json([
                     'success' => false,
                     'message' => 'This seat is already booked'
@@ -133,89 +158,154 @@ class BookingController extends Controller
         }
     }
 
-    // Get student's bookings - Feature 5
+    // Get student's bookings
     public function myBookings(Request $request)
-{
-    $bookings = DB::table('Bookings')
-        ->join('Showtimes', 'Bookings.Showtime_ID', '=', 'Showtimes.Showtime_ID')
-        ->join('Movies', 'Showtimes.Movie_ID', '=', 'Movies.Movie_ID')
-        ->where('Bookings.User_ID', $request->user()->User_ID)
-        ->select(
-            'Bookings.Booking_ID',
-            'Bookings.Reference_ID',
-            'Bookings.Seat_Number',
-            'Bookings.Booking_Status',
-            'Movies.Title as Movie_Title',
-            'Showtimes.Show_Date',
-            'Showtimes.Show_Time'
-        )
-        ->orderByDesc('Bookings.Booking_ID')
-        ->get();
+    {
+        // Only students can view their bookings
+        if ($request->user()->Role !== 'Student') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Access denied. Students only.'
+            ], 403);
+        }
 
-    return response()->json([
-        'success' => true,
-        'message' => $bookings->isEmpty()
-            ? 'You have no bookings yet'
-            : 'Your bookings retrieved successfully',
-        'data' => $bookings
-    ]);
+        $bookings = DB::table('Bookings')
+            ->join(
+                'Showtimes',
+                'Bookings.Showtime_ID',
+                '=',
+                'Showtimes.Showtime_ID'
+            )
+            ->join(
+                'Movies',
+                'Showtimes.Movie_ID',
+                '=',
+                'Movies.Movie_ID'
+            )
+            ->where('Bookings.User_ID', $request->user()->User_ID)
+            ->select(
+                'Bookings.Booking_ID',
+                'Bookings.Reference_ID',
+                'Bookings.Seat_Number',
+                'Bookings.Booking_Status',
+                'Movies.Title as Movie_Title',
+                'Showtimes.Show_Date',
+                'Showtimes.Show_Time'
+            )
+            ->orderByDesc('Bookings.Booking_ID')
+            ->get();
+
+        return response()->json([
+            'success' => true,
+            'message' => $bookings->isEmpty()
+                ? 'You have no bookings yet'
+                : 'Your bookings retrieved successfully',
+            'data' => $bookings
+        ]);
+    }
+
+    // Cancel student's booking
+    public function cancel(Request $request, $id)
+    {
+        // Only students can cancel bookings
+        if ($request->user()->Role !== 'Student') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Access denied. Students only.'
+            ], 403);
+        }
+
+        $result = DB::transaction(function () use ($request, $id) {
+
+            // Find and lock the booking
+            $booking = Booking::where('Booking_ID', $id)
+                ->lockForUpdate()
+                ->first();
+
+            if (!$booking) {
+                return 'booking_not_found';
+            }
+
+            // Check booking ownership
+            if ((int) $booking->User_ID !== (int) $request->user()->User_ID) {
+                return 'not_owner';
+            }
+
+            // Check booking status
+            if ($booking->Booking_Status !== 'Active') {
+                return 'not_active';
+            }
+
+            // Find and lock the showtime
+            $showtime = Showtime::where(
+                'Showtime_ID',
+                $booking->Showtime_ID
+            )->lockForUpdate()->first();
+
+            if (!$showtime) {
+                return 'showtime_not_found';
+            }
+
+            // Check if showtime has started
+            $showtimeDateTime = Carbon::parse(
+                $showtime->Show_Date . ' ' . $showtime->Show_Time
+            );
+
+            if (now()->greaterThanOrEqualTo($showtimeDateTime)) {
+                return 'showtime_started';
+            }
+
+            // Update booking status
+            $booking->Booking_Status = 'Cancelled';
+            $booking->save();
+
+            return $booking;
+        });
+
+        // Handle cancellation results
+        if ($result === 'booking_not_found') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Booking not found'
+            ], 404);
+        }
+
+        if ($result === 'not_owner') {
+            return response()->json([
+                'success' => false,
+                'message' => 'You are not allowed to cancel this booking'
+            ], 403);
+        }
+
+        if ($result === 'not_active') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Only active bookings can be cancelled'
+            ], 409);
+        }
+
+        if ($result === 'showtime_not_found') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Showtime not found'
+            ], 404);
+        }
+
+        if ($result === 'showtime_started') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Cannot cancel booking after showtime has started'
+            ], 409);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Booking cancelled successfully',
+            'data' => [
+                'booking_id' => $result->Booking_ID,
+                'reference_id' => $result->Reference_ID,
+                'booking_status' => $result->Booking_Status
+            ]
+        ]);
+    }
 }
-
-public function cancel(Request $request, $id)
-{
-    $booking = Booking::find($id);
-
-    // Check if booking exists
-    if (!$booking) {
-        return response()->json([
-            'success' => false,
-            'message' => 'Booking not found'
-        ], 404);
-    }
-
-    // Check booking ownership
-    if ($booking->User_ID !== $request->user()->User_ID) {
-        return response()->json([
-            'success' => false,
-            'message' => 'You are not allowed to cancel this booking'
-        ], 403);
-    }
-
-    // Check booking status
-    if ($booking->Booking_Status !== 'Active') {
-        return response()->json([
-            'success' => false,
-            'message' => 'Only active bookings can be cancelled'
-        ], 409);
-    }
-
-    // Check if showtime has already started
-    $showtime = Showtime::find($booking->Showtime_ID);
-
-    $showtimeDateTime = Carbon::parse(
-        $showtime->Show_Date . ' ' . $showtime->Show_Time
-    );
-
-    if ($showtimeDateTime->isPast()) {
-        return response()->json([
-            'success' => false,
-            'message' => 'Cannot cancel a booking after the showtime has started'
-        ], 409);
-    }
-
-    // Update booking status
-    $booking->Booking_Status = 'Cancelled';
-    $booking->save();
-
-    return response()->json([
-        'success' => true,
-        'message' => 'Booking cancelled successfully',
-        'data' => [
-            'booking_id' => $booking->Booking_ID,
-            'reference_id' => $booking->Reference_ID,
-            'booking_status' => $booking->Booking_Status
-        ]
-    ]);
-}
-}
-
