@@ -1,0 +1,664 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #26364a;
+}
+
+.header {
+    background-color: #243f82;
+    color: white;
+    padding: 20px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 {
+    font-size: 23px;
+}
+
+.header span {
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 20px;
+}
+
+.page-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.page-title h2 {
+    color: #243f82;
+    margin-bottom: 10px;
+}
+
+.page-title p {
+    color: #777;
+}
+
+.forms-container {
+    display: flex;
+    gap: 25px;
+    align-items: stretch;
+}
+
+.form-card {
+    background-color: white;
+    border: 1px solid #cbd3df;
+    border-radius: 8px;
+    padding: 30px;
+    flex: 1;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.form-card h2 {
+    color: #243f82;
+    font-size: 21px;
+    margin-bottom: 25px;
+}
+
+.form-card label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.form-card input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #b9c3d1;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-card input:focus {
+    border-color: #299c91;
+    box-shadow: 0 0 4px rgba(41, 156, 145, 0.3);
+}
+
+.form-card button {
+    background-color: #243f82;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.form-card button:hover {
+    background-color: #192e63;
+}
+
+.error-message {
+    background-color: #fff1f1;
+    color: #a94442;
+    border: 1px solid #e8baba;
+    padding: 12px;
+    margin-top: 18px;
+    font-size: 14px;
+    border-radius: 4px;
+}
+
+footer {
+    text-align: center;
+    color: #7b8795;
+    padding: 20px;
+    font-size: 13px;
+    border-top: 1px solid #d5dce5;
+    margin-top: 40px;
+}
+
+@media (max-width: 700px) {
+    .forms-container {
+        flex-direction: column;
+    }
+
+    .header {
+        padding: 18px;
+    }
+
+    .header h1 {
+        font-size: 17px;
+    }
+
+    .container {
+        margin: 20px auto;
+    }
+    /* Login and Register Improvements */
+
+.header {
+    background-color: #243f82;
+    min-height: 65px;
+}
+
+.form-card {
+    border: 1px solid #cbd3df;
+    border-radius: 5px;
+    background-color: #ffffff;
+}
+
+.form-card input {
+    background-color: #f9fafc;
+}
+
+.error-message {
+    background-color: #fff1f1;
+    border: 1px solid #e8baba;
+    color: #a94442;
+}
+
+@media (max-width: 700px) {
+    .forms-container {
+        flex-direction: column;
+    }
+    .form-card {
+        width: 100%;
+    }
+}
+}
+/* Movies Page */
+
+.movies-container {
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 20px;
+}
+
+.movies-heading {
+    margin-bottom: 25px;
+}
+
+.movies-heading h2 {
+    color: #243f82;
+    margin-bottom: 8px;
+}
+
+.movies-heading p {
+    color: #777;
+}
+
+.search-section {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.search-section input {
+    flex: 1;
+    padding: 13px;
+    border: 1px solid #b9c3d1;
+    border-radius: 4px;
+    font-size: 15px;
+}
+
+.search-section button {
+    background-color: #243f82;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.movies-table {
+    background: white;
+    padding: 15px;
+    border: 1px solid #cbd3df;
+    border-radius: 6px;
+    overflow-x: auto;
+}
+
+.movies-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.movies-table th {
+    background-color: #243f82;
+    color: white;
+    padding: 13px;
+    text-align: left;
+}
+
+.movies-table td {
+    padding: 15px;
+    border: 1px solid #cbd3df;
+    color: #26364a;
+}
+
+.movies-table td p {
+    color: #777;
+    margin-top: 6px;
+    font-size: 13px;
+}
+
+.primary-btn,
+.outline-btn {
+    display: inline-block;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.primary-btn {
+    background-color: #243f82;
+    color: white;
+}
+
+.outline-btn {
+    border: 1px solid #243f82;
+    color: #243f82;
+}
+
+.primary-btn:hover {
+    background-color: #192e63;
+}
+
+.outline-btn:hover {
+    background-color: #243f82;
+    color: white;
+}
+
+.no-results {
+    color: #7b8795;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.header nav {
+    display: flex;
+    gap: 20px;
+}
+
+.header nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.header nav a:hover {
+    color: #8ee0d4;
+}
+
+@media (max-width: 700px) {
+    .search-section {
+        flex-direction: column;
+    }
+
+    .header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .header nav {
+        flex-wrap: wrap;
+    }
+}
+/* Seat Availability */
+
+.seat-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.seat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.seat-header h2 {
+    color: #243f82;
+    margin-bottom: 8px;
+}
+
+.seat-header p {
+    color: #777;
+}
+
+.seat-count {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.seat-count span {
+    color: #299c91;
+}
+
+.seat-box {
+    background: white;
+    border: 1px solid #cbd3df;
+    padding: 25px;
+    border-radius: 6px;
+}
+
+.screen {
+    background: #e2e8f0;
+    text-align: center;
+    padding: 13px;
+    margin-bottom: 30px;
+    color: #39465a;
+    font-weight: bold;
+}
+
+.seats {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.seat-row {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 10px;
+}
+
+.seat {
+    background: white;
+    border: 1px solid #299c91;
+    color: #26364a;
+    padding: 12px 3px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.seat:hover {
+    background: #e0f3ef;
+}
+
+.seat.selected {
+    background: #243f82;
+    color: white;
+    border-color: #243f82;
+}
+
+.seat.booked {
+    background: #cbd3df;
+    color: #777;
+    border-color: #b9c3d1;
+    cursor: not-allowed;
+}
+
+.seat-legend {
+    display: flex;
+    gap: 25px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+    color: #555;
+    font-size: 14px;
+}
+
+.seat-legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.seat-legend i {
+    width: 14px;
+    height: 14px;
+    display: inline-block;
+    border: 1px solid #ccc;
+}
+
+.available-color {
+    background: white;
+}
+
+.selected-color {
+    background: #243f82;
+}
+
+.booked-color {
+    background: #cbd3df;
+}
+
+.continue-btn {
+    display: inline-block;
+    margin-top: 25px;
+    background: #243f82;
+    color: white;
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.continue-btn:hover {
+    background: #192e63;
+}
+
+@media (max-width: 700px) {
+    .seat-row {
+        gap: 4px;
+    }
+
+    .seat {
+        font-size: 11px;
+        padding: 9px 1px;
+    }
+
+    .seat-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .seat-box {
+        padding: 10px;
+    }
+}
+/* Booking and Digital Ticket */
+
+.booking-container {
+    max-width: 850px;
+    margin: 45px auto;
+    padding: 20px;
+}
+
+.booking-container > h2 {
+    color: #243f82;
+    margin-bottom: 10px;
+}
+
+.booking-subtitle {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.booking-card {
+    background: white;
+    border: 1px solid #cbd3df;
+    border-radius: 6px;
+    padding: 25px;
+}
+
+.booking-details {
+    background: #f4f6f9;
+    padding: 20px;
+    border-left: 4px solid #243f82;
+}
+
+.booking-details h3 {
+    color: #243f82;
+    margin-bottom: 12px;
+}
+
+.booking-details p {
+    margin: 10px 0;
+    color: #555;
+}
+
+.booking-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.booking-actions button {
+    background: #243f82;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.booking-actions a {
+    color: #243f82;
+    border: 1px solid #243f82;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.ticket {
+    display: none;
+    margin-top: 30px;
+    padding: 25px;
+    border: 2px dashed #299c91;
+    border-radius: 6px;
+    background: #f9fdfc;
+}
+
+.ticket h2 {
+    color: #299c91;
+    text-align: center;
+}
+
+.ticket-title {
+    text-align: center;
+    margin: 10px 0 25px;
+    color: #243f82;
+    font-weight: bold;
+}
+
+.ticket-info p {
+    padding: 10px 0;
+    border-bottom: 1px solid #e1e5eb;
+}
+
+.active-status {
+    color: #299c91;
+    font-weight: bold;
+}
+
+@media (max-width: 700px) {
+    .booking-container {
+        margin: 20px auto;
+    }
+
+    .booking-actions {
+        flex-wrap: wrap;
+    }
+}
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 25px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 15px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+th {
+    background-color: #142b4a;
+    color: white;
+}
+
+td {
+    color: #333;
+}
+
+.cancelled {
+    color: #c0392b;
+    font-weight: bold;
+}
+
+.booking-card {
+    background-color: #f4f7fa;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.booking-card button {
+    margin: 8px;
+}
+
+@media (max-width: 700px) {
+    th, td {
+        padding: 9px;
+        font-size: 13px;
+    }
+}
+.admin-filters {
+    display: flex;
+    gap: 20px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.admin-filters div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.admin-filters select {
+    padding: 10px;
+    min-width: 200px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.admin-filters label {
+    font-weight: bold;
+    color: #142b4a;
+}
+
+#noResults {
+    margin-top: 20px;
+    color: #c0392b;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .admin-filters {
+        flex-direction: column;
+    }
+}
