@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>University Cinema & Theater</h1>
+    <nav>
+        <a href="movies.html">Movies</a>
+        <a href="bookings.html">My Bookings</a>
+        <a href="index.html">Log out</a>
+    </nav>
+</header>
+
+<main class="container">
+    <h2>My Bookings</h2>
+    <p id="welcomeMessage">Welcome, Student</p>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Reference ID</th>
+                    <th>Movie & Showtime</th>
+                    <th>Seat</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="bookingsTableBody"></tbody>
+        </table>
+    </div>
+
+    <div id="cancelBox" class="booking-card" style="display:none;">
+        <p>Are you sure you want to cancel this booking?</p>
+        <button onclick="cancelBooking()">Yes, cancel</button>
+        <button onclick="keepBooking()">Keep booking</button>
+    </div>
+</main>
+
+<script>
+const bookingsTableBody = document.getElementById("bookingsTableBody");
+const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+let selectedReference = "";
+
+if (currentUser) {
+    document.getElementById("welcomeMessage").textContent =
+        "Welcome, " + currentUser.name;
+}
+
+function displayBookings() {
+    const bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+
+    bookingsTableBody.innerHTML = "";
+
+    if (bookings.length === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+
+        cell.colSpan = 5;
+        cell.textContent = "No bookings found.";
+
+        row.appendChild(cell);
+        bookingsTableBody.appendChild(row);
+        return;
+    }
+
+    bookings.forEach(function(booking) {
+        const row = document.createElement("tr");
+
+        const referenceCell = document.createElement("td");
+        referenceCell.textContent = booking.reference;
+
+        const movieCell = document.createElement("td");
+        movieCell.textContent = booking.movie + " - " + booking.showtime;
+
+        const seatCell = document.createElement("td");
+        seatCell.textContent = booking.seat;
+
+        const statusCell = document.createElement("td");
+        statusCell.textContent = booking.status;
+
+        if (booking.status === "Cancelled") {
+            statusCell.className = "cancelled";
+        }
+
+        const actionCell = document.createElement("td");
+
+        if (booking.status === "Active") {
+            const cancelButton = document.createElement("button");
+            cancelButton.textContent = "Cancel";
+
+            cancelButton.addEventListener("click", function() {
+                showCancel(booking.reference);
+            });
+
+            actionCell.appendChild(cancelButton);
+        } else {
+            actionCell.textContent = "Seat released";
+        }
+
+        row.appendChild(referenceCell);
+        row.appendChild(movieCell);
+        row.appendChild(seatCell);
+        row.appendChild(statusCell);
+        row.appendChild(actionCell);
+
+        bookingsTableBody.appendChild(row);
+    });
+}
+
+function showCancel(reference) {
+    selectedReference = reference;
+    document.getElementById("cancelBox").style.display = "block";
+}
+
+function cancelBooking() {
+    const bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+
+    const booking = bookings.find(function(item) {
+        return item.reference === selectedReference;
+    });
+
+    if (booking && booking.status === "Active") {
+        booking.status = "Cancelled";
+        localStorage.setItem("bookings", JSON.stringify(bookings));
+    }
+
+    document.getElementById("cancelBox").style.display = "none";
+    selectedReference = "";
+
+    displayBookings();
+}
+
+function keepBooking() {
+    document.getElementById("cancelBox").style.display = "none";
+    selectedReference = "";
+}
+
+displayBookings();
+</script>
+
+</body>
+</html>
