@@ -68,50 +68,6 @@ university-cinema/
 └── README.md
 ```
 
-## Installation & Setup
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/BoroujHaltam/Project-SoftwareEngineering.git
-```
-
-### 2. Navigate to the Laravel Project
-
-```bash
-cd Project-SoftwareEngineering/university-cinema
-```
-
-### 3. Install Dependencies
-
-```bash
-composer install
-```
-
-### 4. Configure Environment
-
-```bash
-copy .env.example .env
-```
-
-Generate the application key:
-
-```bash
-php artisan key:generate
-```
-
-Configure the database settings in the `.env` file.
-
-### 5. Run the Application
-
-```bash
-php artisan serve
-```
-
-Open the application at:
-
-http://127.0.0.1:8000
-
 ## Project Scope
 
 This project focuses on the essential functionality of a university cinema and theater booking system, including authentication, movie browsing, seat availability, booking management, and role-based access.
