@@ -332,9 +332,75 @@ if (bookingMovieTitle) {
 }
 
 
-// =====================================
-// Seat selection (Existing code)
-// =====================================
+// Confirm the selected seat and display the returned ticket.
+const confirmBookingButton = document.getElementById("confirmBooking");
+
+if (confirmBookingButton) {
+    const seat = localStorage.getItem("selectedSeat");
+    const showtimeId = localStorage.getItem("selectedShowtimeId");
+    const seatLabel = document.getElementById("bookingSeat");
+    const message = document.getElementById("bookingMessage");
+    const ticket = document.getElementById("bookingTicket");
+    seatLabel.textContent = seat || "—";
+
+    if (!seat || !showtimeId) {
+        confirmBookingButton.disabled = true;
+        message.textContent = "Please return to the seats page and select a seat.";
+    }
+
+    confirmBookingButton.addEventListener("click", async () => {
+        const token = localStorage.getItem("token");
+        if (!token) {
+            message.textContent = "Please log in before confirming a booking.";
+            return;
+        }
+        if (!seat || !showtimeId) return;
+
+        confirmBookingButton.disabled = true;
+        message.textContent = "Confirming booking…";
+        try {
+            const response = await fetch(`${API_URL}/bookings`, {
+                method: "POST",
+                headers: {
+                    "Accept": "application/json",
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify({ showtime_id: Number(showtimeId), seat_number: seat })
+            });
+            const result = await response.json();
+            if (!response.ok || !result.success) {
+                const validationMessage = Object.values(result.errors || {}).flat().join(" ");
+                throw new Error(result.message || validationMessage || "Booking failed.");
+            }
+
+            const booking = result.data;
+            const user = JSON.parse(localStorage.getItem("currentUser") || "{}");
+            document.getElementById("ticketReference").textContent = booking.reference_id;
+            document.getElementById("ticketSeat").textContent = booking.seat_number;
+            document.getElementById("ticketName").textContent = user.name || "";
+            document.getElementById("ticketMovie").textContent = bookingMovieTitle.textContent;
+            document.getElementById("ticketShowtime").textContent = bookingShowtimeText.textContent;
+            ticket.querySelector(".active-status").textContent = booking.booking_status;
+            ticket.hidden = false;
+            message.textContent = "Booking confirmed. Your ticket is shown below.";
+            localStorage.removeItem("selectedSeat");
+        } catch (error) {
+            message.textContent = error.message || "Could not confirm the booking.";
+            confirmBookingButton.disabled = false;
+        }
+    });
+}
+
+const continueBooking = document.getElementById("ContinueBooking");
+if (continueBooking) {
+    continueBooking.addEventListener("click", event => {
+        if (!localStorage.getItem("selectedSeat") || !localStorage.getItem("selectedShowtimeId")) {
+            event.preventDefault();
+            alert("Please select a seat first.");
+        }
+    });
+}
 
 // =====================================
 // Seat selection - Connect to Laravel API

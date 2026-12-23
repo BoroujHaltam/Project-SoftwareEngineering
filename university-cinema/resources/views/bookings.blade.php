@@ -10,7 +10,7 @@
 </head>
 <body>
 
-<header>
+<header class="header">
     <h1>University Cinema & Theater</h1>
 
     <nav>

@@ -38,7 +38,7 @@
 
                 <p>
                     Selected Seat:
-                    <strong id="bookingSeat">A3</strong>
+                    <strong id="bookingSeat">—</strong>
                 </p>
             </div>
 
@@ -50,7 +50,9 @@
                 <a href="{{ url('/seats') }}">Back</a>
             </div>
 
-            <div class="ticket-info">
+            <p id="bookingMessage" role="status" aria-live="polite"></p>
+
+            <div class="ticket-info" id="bookingTicket" hidden>
                 <p>
                     Reference ID:
                     <span id="ticketReference"></span>
