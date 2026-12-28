@@ -4,9 +4,7 @@ A web-based cinema and theater ticket booking system developed as a Software Eng
 
 ## Project Overview
 
-The University Cinema & Theater Booking System allows students to browse movies, view showtimes, check seat availability, book tickets, and manage their reservations.
-
-The system also provides an administrative interface to view and filter booking records.
+The University Cinema & Theater Booking System enables students to browse movies, view showtimes, check seat availability, book tickets, and manage their reservations. It also provides an administrative interface to view and filter booking records.
 
 ## Main Features
 
@@ -37,7 +35,7 @@ The system also provides an administrative interface to view and filter booking 
 
 ## System Architecture
 
-The project follows a Three-Tier Architecture:
+The project follows a Three-Tier Architecture, aligned with system analysis outputs (use cases, entities, and workflow boundaries) to keep responsibilities clearly separated and guide how the codebase is structured:
 
 1. Presentation Layer: HTML, CSS, JavaScript, and Laravel Blade views.
 2. Application Layer: Laravel controllers, models, API endpoints, and business logic.
@@ -45,14 +43,14 @@ The project follows a Three-Tier Architecture:
 
 ## Database Structure
 
-The system uses four main database tables:
+The system uses four main database tables, with schema review and database support collaboratively assisted by Maria Rashad Mahmoud Al Marabeh alongside the team lead:
 
 - Users: Stores student and administrator account information.
 - Movies: Stores movie details such as title, description, and duration.
 - Showtimes: Stores screening dates, times, and seat capacity.
 - Bookings: Stores reservations, seat numbers, booking status, and reference IDs.
 
-The database schema is available in the database/sql directory.
+The database schema is available in the `database/sql` directory.
 
 ## Project Structure
 
@@ -120,7 +118,7 @@ php artisan key:generate
 ### 4. Configure the Database
 
 1. Create a MySQL database for the project.
-2. Open the .env file.
+2. Open the `.env` file.
 3. Update the database settings:
 
 DB_CONNECTION=mysql
@@ -130,7 +128,7 @@ DB_DATABASE=university_cinema
 DB_USERNAME=root
 DB_PASSWORD=
 
-4. Import the SQL schema from the database/sql directory into the database.
+4. Import the SQL schema from the `database/sql` directory into the database.
 
 Make sure the database credentials match your local MySQL configuration.
 
@@ -198,13 +196,11 @@ The project focuses on the main functions of a university cinema and theater boo
 
 ## Team Members
 
-- Team Leader: System architecture, database design, testing, QA, and documentation.
-- Member 2: Requirements analysis and use-case modeling.
-- Member 3: Backend development and business logic.
-- Member 4: Frontend interface and user flows.
+- Awos Kutaiba Fahim Ahmad (Team Leader): System architecture, database design, testing, QA, and documentation.
+- Maria Rashad Mahmoud Al Marabeh: Requirements analysis, use-case modeling, database assistance, and applying systems analysis to help organize and structure the codebase.
+- Borouj Wael Mohammad Abu Haltam: Backend development and business logic.
+- Heba ezzeldeen waheed mutlaq: Frontend interface and user flows.
 
 ## GitHub Repository
 
 https://github.com/BoroujHaltam/Project-SoftwareEngineering
-
-University Cinema & Theater Booking System
